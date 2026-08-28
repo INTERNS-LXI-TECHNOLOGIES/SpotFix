@@ -177,7 +177,7 @@ export default function IssueRaise() {
           updatedDate: null,
           deletedDate: null,
           ticket: createdTicket, // Full TicketDTO pass ചെയ്യുക
-          uploadedBy: createdTicket.reportedBy || ({ id: 1 } as any), // Safe UserDTO fallback
+          uploadedBy: createdTicket.reportedBy || ({ id: 1 } as any), // Safecd UserDTO fallback
         };
 
         await attachmentsApi.createAttachment({
