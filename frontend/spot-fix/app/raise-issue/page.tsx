@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import{ useState, useEffect } from "react";
 import SelectLocationCard from "../issue-components/SelectLocationCard";
 import SpeechToTextCard from "../issue-components/SpeechToTextCard";
 import AttachmentsCard from "../issue-components/AttachmentsCard";
