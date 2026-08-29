@@ -344,10 +344,10 @@ export class TicketVoteResourceApi extends runtime.BaseAPI {
 
     /**
      */
-    async countTicketVotes(requestParameters: CountTicketVotesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<number> {
-        const response = await this.countTicketVotesRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
+   async countTicketVotes(requestParameters: CountTicketVotesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<number> {
+         const response = await this.countTicketVotesRaw(requestParameters, initOverrides);
+         return await response.value();
+     }
 
     /**
      * Creates request options for createTicketVote without sending the request

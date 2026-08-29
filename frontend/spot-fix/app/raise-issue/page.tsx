@@ -11,9 +11,6 @@ import type {AttachmentDto} from "@/src/app/shared/api/models/AttachmentDTO";
 
 import "./IssueRaise.css";
 
-
-
-
 const convertFileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -25,13 +22,13 @@ const convertFileToBase64 = (file: File): Promise<string> => {
       resolve(base64Clean);
     };
     reader.onerror = (error) => reject(error);
+
   });
 };
 
 
-
-
 export default function IssueRaise() {
+
   const [speech, setSpeech] = useState("");
   const [selectedLocation, setSelectedLocation] = useState<LocationDTO | undefined>(undefined);
   const [attachments, setAttachments] = useState<File | null>(null);
@@ -82,15 +79,14 @@ export default function IssueRaise() {
   };
 
 
-
-
-
   useEffect(() => {
+
     const timer = setTimeout(() => {
       setShowMessage(false);
     }, 5000);
 
     return () => clearTimeout(timer);
+
   }, []);
 
   const locationSelect = () => {

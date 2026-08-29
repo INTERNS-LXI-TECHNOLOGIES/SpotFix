@@ -11,7 +11,7 @@ Name | Type
 `createdDate` | Date
 `ticket` | [TicketDTO](TicketDTO.md)
 `user` | [UserDTO](UserDTO.md)
-
+ 
 ## Example
 
 ```typescript
