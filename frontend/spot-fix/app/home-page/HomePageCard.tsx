@@ -6,6 +6,8 @@ import { Oleo_Script } from "next/font/google";
 import style from "./DashboardLayout.module.css";
 import TicketViewCard from "@/app/ticket-view/[id]/TicketViewCard";
 
+
+import PostLikeCard from "@/app/post-like/PostLikeCard";
 import {
   FiHome,
   FiSearch,
@@ -21,12 +23,20 @@ const oleoScript = Oleo_Script({
 });
 
 interface DashboardLayoutProps {
+
   onSend?: any[];
+
 }
 
 function FeedCard({ post }: { post: any }) {
 
   const  ticketId = post.id || post.ticketId;
+   //like event
+    const likeEvent =(ticketId) =>{
+
+        console.log("Home Page Card button clicked");
+
+        };
 
   return (
 
@@ -43,7 +53,11 @@ function FeedCard({ post }: { post: any }) {
       </div>
 
       <div className={style.postActions}>
-        <button aria-label="Like"><FiHeart /></button>
+
+{/* now working*/}
+
+<PostLikeCard myTicket={ticketId} />
+
         <button aria-label="Comment"><FiMessageSquare /></button>
         <button aria-label="Share"><FiShare2 /></button>
 
@@ -53,6 +67,7 @@ function FeedCard({ post }: { post: any }) {
     </article>
 
   );
+
 }
 
 const EMPTY_POSTS: any[] = [];
@@ -83,8 +98,8 @@ export default function DashboardLayout({ onSend = EMPTY_POSTS }: DashboardLayou
       hasMoreRef.current = moreAvailable;
       pageRef.current = 1;
     } else {
-      setPosts([]);
-      setHasMore(false);
+      setHasMore(false);      setPosts([]);
+
       hasMoreRef.current = false;
     }
   }, [onSend]);
