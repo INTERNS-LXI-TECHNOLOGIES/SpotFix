@@ -1,5 +1,7 @@
 "use client";
 
+"use client";
+
 import HomePageCard from "./home-page/HomePageCard";
 import { TicketResourceApi } from "../src/app/shared/api/apis";
 import { TicketDto } from "../src/api/docs";

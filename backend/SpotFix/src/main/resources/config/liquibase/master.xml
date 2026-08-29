@@ -3,13 +3,13 @@
     xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
-    <property name="now" value="current_timestamp" dbms="postgresql"/>
-    <property name="floatType" value="float4" dbms="postgresql"/>
-    <property name="clobType" value="clob" dbms="postgresql"/>
-    <property name="blobType" value="blob" dbms="postgresql"/>
-    <property name="uuidType" value="uuid" dbms="postgresql"/>
-    <property name="datetimeType" value="datetime" dbms="postgresql"/>
-    <property name="timeType" value="time(6)" dbms="postgresql"/>
+    <property name="now" value="CURRENT_TIMESTAMP"/>
+    <property name="floatType" value="float4"/>
+    <property name="clobType" value="clob"/>
+    <property name="blobType" value="blob"/>
+    <property name="uuidType" value="uuid"/>
+    <property name="datetimeType" value="timestamp"/>
+    <property name="timeType" value="time"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20260818100652_added_entity_Ward.xml" relativeToChangelogFile="false"/>

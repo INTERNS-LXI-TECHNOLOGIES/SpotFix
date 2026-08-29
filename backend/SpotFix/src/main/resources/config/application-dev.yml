@@ -36,7 +36,7 @@ spring:
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: org.h2.Driver
-    url: jdbc:h2:file:./build/h2db/spot_fix;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;AUTO_SERVER=TRUE
+    url: jdbc:h2:file:./build/h2db/spot_fix;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
     username: sa
     password:
     hikari:
@@ -68,14 +68,14 @@ jhipster:
   cache: # Cache configuration
     redis: # Redis configuration
       expiration: 3600 # By default objects stay 1 hour (in seconds) in the cache
-      server: redis://localhost:6379
+      server: ${JHIPSTER_CACHE_REDIS_SERVER:redis://localhost:6379}
       cluster: false
       # server: redis://localhost:6379,redis://localhost:16379,redis://localhost:26379
       # cluster: true
   # CORS is only enabled by default with the "dev" profile
   cors:
     # Allow Ionic for JHipster by default (* no longer allowed in Spring Boot 2.4+)
-    allowed-origins: 'http://localhost:8100,https://localhost:8100'
+    allowed-origins: 'http://localhost:3000,http://localhost:8100,https://localhost:8100'
     # Enable CORS when running in GitHub Codespaces
     allowed-origin-patterns: 'https://*.githubpreview.dev'
     allowed-methods: '*'
