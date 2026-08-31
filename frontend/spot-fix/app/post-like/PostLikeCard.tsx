@@ -17,7 +17,7 @@ export default function PostLike({ myTicket }: PostLikeProps) {
   const [result, setResult] = useState<TicketVoteDTO | null>(null);
   const [voteCount, setVoteCount] = useState<number | null>(null);
 
-const [buttonIsActive,setButtonIsActive] = useState<boolean>(true);
+
 const [isLiked,setIsLiked] = useState<boolean>(false);
 
 
@@ -68,19 +68,28 @@ vote.user?.id === MOCK_CURRENT_USER_ID && vote.voteType === "UPVOTE"
 
     );
 
+const existingVote = votes.find(
+  (vote) =>
+    vote.user?.id === MOCK_CURRENT_USER_ID &&
+    vote.voteType === "UPVOTE"
+);
 
-if(allReadyLiked){
-   setIsLiked(true);
-    setButtonIsActive(false);
+if (existingVote) {
+  // Already liked → DELETE
+  await voteApi.deleteTicketVote({
+    id: existingVote.id!,
+  });
 
-    }else{
+  setIsLiked(false);
+} else {
+  // Not liked → CREATE
+  const response = await voteApi.createTicketVote({
+    ticketVoteDTO: vote,
+  });
 
-console.log("Status " ,allReadyLiked);
-
-      const response = await voteApi.createTicketVote({ ticketVoteDTO: vote });
-      setResult(response);
-        }
-
+  setResult(response);
+  setIsLiked(true);
+}
 
 
       const count = await voteApi.countTicketVotes({
@@ -100,11 +109,9 @@ console.log("Status " ,allReadyLiked);
     <div className="flex items-center gap-2">
       <button
 
-      disabled={!buttonIsActive}
-
       onClick={() => likeEvent(myTicket)} className="p-1 hover:text-red-500">
 
-        <FiHeart  />
+        <FiHeart className={isLiked ? "fill-red-500 text-red-500" : ""} />
 
 
       </button>
