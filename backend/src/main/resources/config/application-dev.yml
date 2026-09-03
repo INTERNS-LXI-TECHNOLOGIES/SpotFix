@@ -33,8 +33,6 @@ spring:
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     url: jdbc:postgresql://localhost:5432/spotFix
-    username: postgres
-    password: db_password
     hikari:
       poolName: Hikari
       auto-commit: false
