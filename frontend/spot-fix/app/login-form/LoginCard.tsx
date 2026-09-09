@@ -1,63 +1,14 @@
-"use client"
-
-import {useState} from "react";
-import {useRouter} from "next/navigation";
+"use client";
+import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
+import { AuthenticateControllerApi } from "@/src/app/shared/api/apis";
+import { setToken, googleOAuthUrl } from "@/src/app/shared/auth";
 import style from "./LoginCard.module.css";
 
-export default function LoginCard({onSend}:any){
-const router=useRouter();
-const[username,setUserName] = useState("");
-const[password,setPassword] = useState("");
-
-const handleGoogleLogin = () => {
-    console.log("Google login clicked");
-};
-
-const handleLogin=(username:string,password:string) => {
-    if(username.trim() === "" || password.trim() === ""){
-        alert("please enter username and password");
-        return;
-    }
-    alert("login scuccessful");
-    router.push("./home-page");
+export default function LoginCard(){
+ const router=useRouter(); const [username,setUsername]=useState(""); const [password,setPassword]=useState(""); const [remember,setRemember]=useState(true); const [show,setShow]=useState(false); const [loading,setLoading]=useState(false); const [error,setError]=useState("");
+ async function submit(e:FormEvent){e.preventDefault();setError("");if(!username.trim()||!password){setError("Enter your username and password to continue.");return}setLoading(true);try{const api=new AuthenticateControllerApi();const result=await api.authorize({loginVM:{username,password,rememberMe:remember}});if(result?.idToken){setToken(result.idToken);router.push("/dashboard")}else setError("The server did not return an access token.")}catch(err){console.error(err);setError("Login failed. Check your credentials and make sure the Spot Fix API is running.")}finally{setLoading(false)}}
+ return <main className={style.page}><section className={style.visual}><Link href="/" className={style.brand}>✦ Spot Fix</Link><div className={style.visualContent}><span className={style.kicker}>WELCOME BACK</span><h1>Your neighborhood is waiting for a fix.</h1><p>Sign in to report issues, follow ticket progress, and stay connected to the people making change happen.</p><div className={style.quote}><ShieldCheck/><div><strong>One account. Every civic update.</strong><span>Your reports, comments and progress in one place.</span></div></div></div><div className={style.visualFoot}>© 2026 Spot Fix · Community-powered civic action</div></section><section className={style.panel}><div className={style.formWrap}><div className={style.mobileBrand}>✦ Spot Fix</div><span className={style.kicker}>SECURE SIGN IN</span><h2>Welcome back</h2><p className={style.sub}>Pick up where you left off.</p>{error&&<div className={style.error}>{error}</div>}<form onSubmit={submit}><label>Username or email<div className={style.inputWrap}><Mail/><input value={username} onChange={e=>setUsername(e.target.value)} placeholder="you@example.com" autoComplete="username"/></div></label><label>Password<div className={style.inputWrap}><LockKeyhole/><input type={show?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Your password" autoComplete="current-password"/><button type="button" onClick={()=>setShow(!show)} aria-label="Toggle password">{show?<EyeOff/>:<Eye/>}</button></div></label><div className={style.row}><label className={style.check}><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/> Remember me</label><Link href="/login/forgot-password">Forgot password?</Link></div><button className={style.submit} disabled={loading}>{loading?<Loader2 className={style.spin}/>:<ArrowRight/>}{loading?"Signing in…":"Sign in"}</button></form><div className={style.divider}><span>or continue with</span></div><a className={style.google} href={googleOAuthUrl()}><span className={style.googleG}>G</span> Continue with Google</a><p className={style.signup}>New to Spot Fix? <Link href="/signup-page">Create an account</Link></p><Link href="/" className={style.home}>← Back to home</Link></div></section></main>;
 }
-
-    return(
-
-<div className ={style.container}>
-
-<div className = {style.logo}>Smart Civic</div>
-    <form  onSubmit = {(e) => {
-             e.preventDefault();
-        handleLogin(username,password);
-        }}>
-    <input className ={style.input} type ="text"  name = "username"  placeholder ="enter username" onChange={(e) => setUserName(e.target.value)} />
-
-    <input className ={style.input} type = "password" name = "password" placeholder= "enter Password" onChange={(e) =>setPassword(e.target.value)}/>
-
-    <input className={style.loginBtn} type = "submit" value = "Enter" />
-    <input className={style.resetBtn} type = "reset" value = "Clear" />
-
-
-<div className ={style.or}>OR</div>
-<a
-    href="http://localhost:8080/oauth2/authorization/google"
-    className={style.google}
-    onClick={handleGoogleLogin}
->
-    Continue with Google
-</a>
-
-    <a href ="./signup-page" className={style.signup}>Sign up</a>
-    <a href ="./home-page" className={style.home}>Home</a>
-    </form>
-
-</div>
-        );
-
-
-
-
-
-
-    }

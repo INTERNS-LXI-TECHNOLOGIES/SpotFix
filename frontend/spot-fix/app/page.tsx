@@ -1,31 +1,21 @@
 "use client";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Sparkles, Users, Wrench } from "lucide-react";
+import { googleOAuthUrl } from "@/src/app/shared/auth";
+import { useEffect, useState } from "react";
 
-import HomePageCard from "./home-page/HomePageCard";
-import { TicketResourceApi } from "../src/app/shared/api/apis";
-import { TicketDto } from "../src/api/docs";
-import { useState, useEffect, useCallback } from "react";
-
-const ticketApi = new TicketResourceApi();
-
-export default function HomePage() {
-    const [tickets, setTickets] = useState<TicketDto[]>([]);
-
-    const fetchTickets = useCallback(async () => {
-        try {
-            const ticketPosts: TicketDto[] = await ticketApi.getAllTickets();
-            setTickets(ticketPosts || []);
-        } catch (err) {
-            console.error("Failed to fetch Data : ", err);
-        }
-    }, []);
-
-    useEffect(() => {
-        fetchTickets();
-    }, [fetchTickets]);
-
-    return (
-        <div>
-            <HomePageCard onSend={tickets} />
-        </div>
-    );
+export default function LandingPage() {
+  const [oauth, setOauth] = useState("");
+  useEffect(() => setOauth(googleOAuthUrl()), []);
+  return <main className="landing">
+    <nav className="landing-nav"><Link href="/" className="logo"><span>✦</span> Spot Fix</Link><div className="nav-links"><a href="#how">How it works</a><a href="#impact">Impact</a><Link href="/login-form">Sign in</Link><Link href="/signup-page" className="nav-cta">Get started <ArrowRight size={16}/></Link></div></nav>
+    <section className="hero"><div className="hero-copy"><div className="eyebrow"><Sparkles size={15}/> COMMUNITY-FIRST CIVIC PLATFORM</div><h1>Turn everyday problems into <em>visible progress.</em></h1><p>Spot Fix connects residents and local teams around one simple goal: identify what needs fixing, make it actionable, and keep everyone in the loop.</p><div className="hero-actions"><Link className="primary-btn" href="/raise-issue">Report an issue <ArrowRight size={18}/></Link><Link className="secondary-btn" href="/login-form">Track a report</Link></div><div className="trust-row"><CheckCircle2/> No complicated forms <CheckCircle2/> Location aware <CheckCircle2/> Community visible</div></div><div className="hero-art"><div className="map-grid"/><div className="issue-pin pin-one"><MapPin size={20}/><span>Pothole</span></div><div className="issue-pin pin-two"><MapPin size={20}/><span>Street light</span></div><div className="hero-card"><div className="status-dot"/><div><strong>Ward 14 · 12 issues</strong><small>8 resolved this week</small></div><b>+34%</b></div><div className="orbit-card"><Wrench size={20}/><span>Fixes in motion</span></div></div></section>
+    <section id="how" className="feature-strip"><Feature icon={<MapPin/>} title="Pin the problem" text="Capture the location and describe what your neighborhood needs."/><Feature icon={<ShieldCheck/>} title="Route it right" text="Give civic teams clear, structured information to act on."/><Feature icon={<Users/>} title="Build trust" text="Let residents follow progress from report to resolution."/></section>
+    <section id="impact" className="impact"><div><span className="eyebrow">THE SPOT FIX LOOP</span><h2>From “someone should fix this” to “it’s fixed.”</h2></div><div className="impact-stats"><div><strong>24h</strong><span>faster issue triage</span></div><div><strong>3.8k</strong><span>community reports</span></div><div><strong>92%</strong><span>resolved with updates</span></div></div></section>
+    <section className="landing-bottom"><div><span className="eyebrow">READY TO MAKE AN IMPACT?</span><h2>Your street. Your voice. Your Spot Fix.</h2></div><Link href="/signup-page" className="primary-btn">Create your account <ArrowRight size={18}/></Link></section>
+    <footer><span>✦ Spot Fix</span><span>Built for better neighborhoods.</span></footer>
+    <style jsx>{css}</style>
+  </main>;
 }
+function Feature({icon,title,text}:{icon:React.ReactNode;title:string;text:string}) { return <div className="feature"><div className="feature-icon">{icon}</div><div><h3>{title}</h3><p>{text}</p></div></div> }
+const css=`.landing{min-height:100vh;background:#fff}.landing-nav{height:78px;max-width:1180px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:22px;font-weight:800;text-decoration:none;letter-spacing:-.6px}.logo span{color:#16a34a}.nav-links{display:flex;align-items:center;gap:28px;font-size:14px;color:#475569}.nav-links a{text-decoration:none}.nav-cta{display:flex;align-items:center;gap:7px;background:#0f172a;color:#fff!important;padding:11px 16px;border-radius:12px;font-weight:700}.hero{max-width:1180px;margin:auto;padding:72px 28px 88px;display:grid;grid-template-columns:1.03fr .97fr;gap:70px;align-items:center}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#16a34a;display:flex;gap:7px;align-items:center}.hero h1{font-size:clamp(44px,5.4vw,72px);line-height:1.02;letter-spacing:-3.5px;margin:20px 0}.hero h1 em{font-style:normal;color:#16a34a}.hero-copy>p{font-size:18px;line-height:1.7;color:#64748b;max-width:620px}.hero-actions{display:flex;gap:12px;margin:30px 0}.primary-btn,.secondary-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:13px;padding:14px 18px;font-weight:750;font-size:14px}.primary-btn{background:#16a34a;color:#fff;box-shadow:0 10px 25px #16a34a26}.secondary-btn{background:#f1f5f9}.trust-row{display:flex;gap:16px;flex-wrap:wrap;color:#64748b;font-size:12px}.trust-row svg{width:15px;color:#16a34a;vertical-align:middle}.hero-art{height:480px;border-radius:30px;background:#dcfce7;position:relative;overflow:hidden;border:1px solid #bbf7d0;box-shadow:0 30px 80px #16653418}.map-grid{position:absolute;inset:0;background-image:linear-gradient(30deg,#fff0 46%,#86efac55 47%,#fff0 48%),linear-gradient(120deg,#fff0 46%,#86efac44 47%,#fff0 48%);background-size:82px 82px;transform:rotate(-8deg) scale(1.25)}.hero-art:after{content:'';position:absolute;width:330px;height:330px;border:1px dashed #16a34a55;border-radius:50%;left:80px;top:80px}.issue-pin{position:absolute;z-index:2;background:#fff;padding:11px 14px;border-radius:13px;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:750;box-shadow:0 12px 30px #16653420}.issue-pin svg{color:#16a34a}.pin-one{left:42px;top:105px}.pin-two{right:35px;top:230px}.hero-card{position:absolute;z-index:3;left:45px;bottom:48px;background:#0f172a;color:#fff;border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px #0f172a33}.hero-card small{display:block;color:#94a3b8;margin-top:3px}.hero-card b{color:#86efac;margin-left:20px}.status-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 5px #4ade8020}.orbit-card{position:absolute;z-index:3;right:35px;bottom:52px;background:#fff;padding:13px 15px;border-radius:14px;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700}.orbit-card svg{color:#16a34a}.feature-strip{background:#f8fafc;border-block:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(3,1fr);padding:34px max(28px,calc((100% - 1124px)/2));gap:35px}.feature{display:flex;gap:14px}.feature-icon{width:40px;height:40px;border-radius:12px;background:#dcfce7;color:#16a34a;display:grid;place-items:center;flex:none}.feature-icon svg{width:19px}.feature h3{margin:2px 0 5px;font-size:14px}.feature p{margin:0;color:#64748b;font-size:12px;line-height:1.55}.impact{max-width:1180px;margin:auto;padding:90px 28px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.impact h2,.landing-bottom h2{font-size:38px;line-height:1.1;letter-spacing:-1.7px;margin:14px 0}.impact-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.impact-stats div{padding:22px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px}.impact-stats strong{font-size:28px;display:block}.impact-stats span{font-size:11px;color:#64748b}.landing-bottom{background:#0f172a;color:#fff;max-width:1180px;margin:0 auto 30px;border-radius:28px;padding:52px 54px;display:flex;justify-content:space-between;align-items:center;gap:30px}.landing-bottom .eyebrow{color:#86efac}.landing-bottom h2{margin-bottom:0}.landing-bottom .primary-btn{white-space:nowrap}footer{max-width:1180px;margin:auto;padding:22px 28px 35px;display:flex;justify-content:space-between;color:#64748b;font-size:12px}footer span:first-child{font-weight:800;color:#0f172a}@media(max-width:800px){.nav-links a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding-top:45px;gap:35px}.hero-art{height:360px}.feature-strip,.impact{grid-template-columns:1fr}.impact{padding-block:60px}.landing-bottom{margin-inline:16px;padding:34px 28px;display:block}.landing-bottom .primary-btn{margin-top:20px}.hero h1{letter-spacing:-2px}.impact-stats{grid-template-columns:1fr 1fr}.impact-stats div:last-child{grid-column:span 2}}`;

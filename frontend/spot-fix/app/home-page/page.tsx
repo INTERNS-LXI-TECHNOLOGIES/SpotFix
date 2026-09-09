@@ -1,5 +1,2 @@
-import HomePageCard from "./HomePageCard";
-
-export default function HomePage(){
-    return <HomePageCard/>;
-}
+import { redirect } from "next/navigation";
+export default function HomePage(){redirect("/dashboard")}

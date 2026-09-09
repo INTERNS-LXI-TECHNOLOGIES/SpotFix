@@ -1,6 +1,6 @@
-package com.divisosofttech.spot_fix.service;
+package com.diviso.spot_fix.service;
 
-import com.divisosofttech.spot_fix.service.dto.TicketDTO;
+import com.diviso.spot_fix.service.dto.TicketDTO;
 
 public interface AIChatService {
     

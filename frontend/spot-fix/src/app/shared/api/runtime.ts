@@ -13,7 +13,7 @@
  */
 
 
-export const BASE_PATH = "http://localhost:8081".replace(/\/+$/, "");
+export const BASE_PATH = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081").replace(/\/+$/, "");
 
 export interface ConfigurationParameters {
     basePath?: string; // override base path
@@ -150,6 +150,12 @@ export class BaseAPI {
         }
 
         const headers = Object.assign({}, this.configuration.headers, context.headers);
+        // Spot Fix JWT bridge: attach the token returned by /api/authenticate
+        // to every browser API request without modifying generated API classes.
+        if (typeof window !== 'undefined') {
+            const token = window.localStorage.getItem('spotfix_access_token');
+            if (token && !headers['Authorization']) headers['Authorization'] = `Bearer ${token}`;
+        }
         Object.keys(headers).forEach(key => headers[key] === undefined ? delete headers[key] : {});
 
         const initOverrideFn =
